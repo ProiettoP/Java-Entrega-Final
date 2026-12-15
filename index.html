@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinoteca - Sistema de Gestion y Ventas</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/administrador.js" defer></script>
+    <script src="./js/main.js" defer></script>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <div>
+                <h1>Vinoteca y Bodega</h1>
+                <p>Punto de venta y gestion de inventario</p>
+            </div>
+            <nav class="navegacion-vistas">
+                <button type="button" id="btn-vista-tienda" class="btn-nav btn-nav-activo">Tienda</button>
+                <button type="button" id="btn-vista-admin" class="btn-nav">Panel Administrador</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-general">
+
+        <div id="banner-aviso" class="banner-aviso oculto">
+            <div class="banner-aviso-contenido">
+                <span class="banner-etiqueta">Aviso del dia</span>
+                <p id="texto-banner-aviso"></p>
+            </div>
+            <div class="banner-aviso-acciones">
+                <button type="button" id="btn-usar-cupon-banner" class="btn-banner-accion">Aplicar cupon</button>
+                <button type="button" id="btn-cerrar-banner" class="btn-banner-cerrar">X</button>
+            </div>
+        </div>
+
+        <section id="vista-tienda" class="vista-tienda">
+            <div class="panel-catalogo">
+                <div class="barra-filtros">
+                    <input type="text" id="input-busqueda" placeholder="Buscar vino por nombre...">
+                    <select id="select-filtro-cepa">
+                        <option value="todas">Todas las cepas</option>
+                        <option value="Malbec">Malbec</option>
+                        <option value="Cabernet Sauvignon">Cabernet Sauvignon</option>
+                        <option value="Bonarda">Bonarda</option>
+                        <option value="Torrontes">Torrontes</option>
+                        <option value="Merlot">Merlot</option>
+                        <option value="Syrah">Syrah</option>
+                        <option value="Chardonnay">Chardonnay</option>
+                    </select>
+                    <button type="button" id="btn-limpiar-filtros" class="btn-secundario">Limpiar</button>
+                </div>
+
+                <div id="estado-carga" class="estado-carga oculto">
+                    <p>Cargando productos...</p>
+                </div>
+
+                <div id="contenedor-items" class="grilla-vinos"></div>
+            </div>
+
+            <aside class="panel-carrito">
+                <h2>Carrito de Compras</h2>
+                <div id="contenedor-temporizador-carrito" class="temporizador-carrito oculto">
+                    <span>Tiempo para finalizar la venta:</span>
+                    <strong id="texto-temporizador-carrito">05:00</strong>
+                </div>
+                <div id="contenedor-carrito" class="lista-carrito">
+                    <p class="texto-vacio">El carrito esta vacio.</p>
+                </div>
+
+                <div class="resumen-totales">
+                    <div class="fila-total">
+                        <span>Subtotal (sin IVA):</span>
+                        <strong id="texto-subtotal">$0.00</strong>
+                    </div>
+                    <div class="fila-total">
+                        <span>IVA (21%):</span>
+                        <strong id="texto-iva">$0.00</strong>
+                    </div>
+                    <div class="fila-total">
+                        <span>Total con IVA:</span>
+                        <strong id="texto-total-iva">$0.00</strong>
+                    </div>
+                    <div id="fila-descuento-cupon" class="fila-total fila-descuento oculto">
+                        <span id="etiqueta-descuento-cupon">Cupon aplicado:</span>
+                        <strong id="texto-descuento-cupon">-$0.00</strong>
+                    </div>
+
+                    <div class="bloque-pago">
+                        <label for="input-cliente">Nombre del Cliente:</label>
+                        <input type="text" id="input-cliente" placeholder="Consumidor Final">
+
+                        <label for="select-pago">Metodo de Pago:</label>
+                        <select id="select-pago">
+                            <option value="efectivo">Efectivo / Transferencia (10% OFF)</option>
+                            <option value="debito">Tarjeta de Debito (Precio lista)</option>
+                            <option value="credito">Tarjeta de Credito 3 cuotas (+15%)</option>
+                        </select>
+
+                        <label for="input-cupon">Cupon de Descuento:</label>
+                        <div class="grupo-cupon">
+                            <input type="text" id="input-cupon" placeholder="Ej: CAVA15">
+                            <button type="button" id="btn-aplicar-cupon" class="btn-secundario">Aplicar</button>
+                        </div>
+                        <p id="mensaje-cupon" class="mensaje-estado"></p>
+                    </div>
+
+                    <div class="fila-total total-destacado">
+                        <span>TOTAL FINAL:</span>
+                        <strong id="texto-total-final">$0.00</strong>
+                    </div>
+
+                    <button type="button" id="btn-finalizar-venta" class="btn-confirmar">Finalizar Venta</button>
+                    <button type="button" id="btn-vaciar-carrito" class="btn-peligro">Vaciar Carrito</button>
+                </div>
+
+                <div id="contenedor-comprobante" class="comprobante oculto"></div>
+            </aside>
+        </section>
+
+        <section id="vista-admin" class="vista-admin oculto">
+            <div class="tarjeta-formulario">
+                <h2>Cargar Vino o Reponer Stock</h2>
+                <p class="descripcion-admin">Si ingresas un vino y cepa que ya existen en el catalogo, unicamente se sumara el stock ingresado sin alterar su precio.</p>
+                <div class="grupo-inputs">
+                    <input type="text" id="input-nombre" placeholder="Nombre del vino (ej: Rutini)">
+                    <select id="select-cepa">
+                        <option value="">Seleccionar cepa...</option>
+                        <option value="Malbec">Malbec</option>
+                        <option value="Cabernet Sauvignon">Cabernet Sauvignon</option>
+                        <option value="Bonarda">Bonarda</option>
+                        <option value="Torrontes">Torrontes</option>
+                        <option value="Merlot">Merlot</option>
+                        <option value="Syrah">Syrah</option>
+                        <option value="Chardonnay">Chardonnay</option>
+                    </select>
+                    <input type="number" id="input-precio" placeholder="Precio sin IVA ($) - solo vinos nuevos">
+                    <input type="number" id="input-stock" placeholder="Cantidad de stock a ingresar">
+                    <button type="button" id="btn-agregar-vino" class="btn-primario">Guardar en Inventario</button>
+                </div>
+                <p id="mensaje-alta" class="mensaje-estado"></p>
+            </div>
+
+            <div class="panel-inventario-admin">
+                <h2>Inventario Actual en Bodega</h2>
+                <div id="estado-carga-admin" class="estado-carga oculto">
+                    <p>Cargando productos...</p>
+                </div>
+                <div id="contenedor-inventario-admin" class="lista-inventario-admin"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "nombre": "Uvas Sweet",
+        "precio": 9788,
+        "cepa": "Torrontes",
+        "stock": 10
+    },
+    {
+        "id": 2,
+        "nombre": "13 Cles Reserva",
+        "precio": 11800,
+        "cepa": "Bonarda",
+        "stock": 8
+    },
+    {
+        "id": 3,
+        "nombre": "Pokahara",
+        "precio": 12300,
+        "cepa": "Bonarda",
+        "stock": 6
+    },
+    {
+        "id": 4,
+        "nombre": "Simonasi",
+        "precio": 14900,
+        "cepa": "Malbec",
+        "stock": 5
+    },
+    {
+        "id": 5,
+        "nombre": "Gran Sombrero",
+        "precio": 16200,
+        "cepa": "Cabernet Sauvignon",
+        "stock": 4
+    }
+]
